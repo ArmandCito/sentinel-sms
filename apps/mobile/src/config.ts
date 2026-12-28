@@ -4,5 +4,5 @@ export const ENV = {
   apiKey: (process.env.EXPO_PUBLIC_API_KEY ?? '').trim(),
 };
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 export const MAX_RECORDS = 500;

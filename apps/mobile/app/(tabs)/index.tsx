@@ -107,16 +107,6 @@ export default function Dashboard() {
         )}
       </GlassCard>
 
-      {nativeAvailable && (
-        <GlassCard>
-          <Text style={styles.cardTitle}>Test the real alert</Text>
-          <Text style={styles.cardText}>Runs a fake SMS through the native engine and posts a real notification.</Text>
-          <View style={{ marginTop: 10 }}>
-            <Button label="Simulate incoming scam SMS" variant="danger" loading={busy} onPress={() => run(() => simulateIncomingSms(SAMPLE_SCAM.sender, SAMPLE_SCAM.body))} />
-          </View>
-        </GlassCard>
-      )}
-
       <SectionTitle title="Recent" right={recent.length ? <Text style={styles.link} onPress={() => router.push('/history')}>See all</Text> : undefined} />
       {recent.length === 0 ? (
         <GlassCard><Text style={styles.cardText}>Nothing scanned yet. New SMS will appear here automatically.</Text></GlassCard>

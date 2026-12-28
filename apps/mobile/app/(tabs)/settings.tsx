@@ -94,6 +94,7 @@ export default function Settings() {
       </GlassCard>
 
       <Text style={styles.version}>SMS Sentinel v{APP_VERSION}</Text>
+      <Text style={styles.signature}>Eng. ABELI PATRICK</Text>
     </Screen>
   );
 }
@@ -107,4 +108,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 8, marginTop: 14 },
   result: { marginTop: 10, fontSize: 13, lineHeight: 19 },
   version: { color: colors.textFaint, fontSize: 12, textAlign: 'center', fontFamily: mono, marginTop: 8 },
+  signature: { color: colors.textDim, fontSize: 12, textAlign: 'center', marginTop: 4, marginBottom: 8 },
 });

@@ -398,6 +398,7 @@ Native logs on a USB-connected phone: `adb logcat -s SentinelSms SentinelPipelin
 ## 12. Privacy, limits and honest notes
 
 * **Privacy:** SMS text leaves the phone only when *Online AI analysis* is on, and only goes to the backend URL you configured. The backend stores a SHA-256 hash by default. The LLM provider you choose does receive the text, so read its data policy before analysing sensitive messages.
+* **Offline checks:** keyword rules scan English, French and Kinyarwanda messages on the phone without an internet connection. These are heuristic matches, not a full language understanding system.
 * **Google Play:** Play restricts `RECEIVE_SMS`/`READ_SMS` to apps that are the default SMS handler or qualify for a narrow exception, so a Play Store release of this concept is unlikely to be approved. Sideloading (this guide) is not affected.
 * **Android only.** iOS does not allow apps to read incoming SMS.
 * **Rules are heuristics.** They will miss novel scams and sometimes flag legitimate messages; that is why the AI layer and the per-message breakdown exist. Tune `rules.json` for your country's senders and scams.

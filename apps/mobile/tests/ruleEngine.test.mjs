@@ -18,6 +18,14 @@ test('genuine OTP with warning is safe', () => {
 test('French prize scam is danger', () => {
   assert.ok(score('Félicitations ! Vous avez gagné 500000 FRW. Cliquez ici https://claim-prize.xyz/go') >= file.thresholds.danger);
 });
+test('Kinyarwanda prize scam asking for a secret code is danger offline', () => {
+  const s = score("Watsindiye igihembo! Tanga kode yawe y'ibanga kugira ngo uhabwe amafaranga.");
+  assert.ok(s >= file.thresholds.danger, `score ${s}`);
+});
+test('Kinyarwanda OTP warning remains safe offline', () => {
+  const s = score('Kode 123456 ni iyo kwemeza. Ntuzigere utanga kode yawe ku muntu uwo ari we wese.');
+  assert.ok(s < file.thresholds.caution, `score ${s}`);
+});
 test('money sent by mistake is at least caution', () => {
   assert.ok(score('Hello, I sent you 20,000 RWF by mistake on MoMo. Please send it back urgently.') >= file.thresholds.caution);
 });
